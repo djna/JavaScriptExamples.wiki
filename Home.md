@@ -1,5 +1,9 @@
 
 Some links to study pages
 
-[Variables and Types](Variables)
+[Types and Type Coercion](Types)
+[Scopes and Closures](Scopes)
+[Objects and "this"](This)
+[Promises[(Promises)
+
 
