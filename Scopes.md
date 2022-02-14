@@ -2,7 +2,6 @@
 
 The reference article on [Scopes and Closures](https://corndel.atlassian.net/wiki/spaces/AC/pages/64159803/4+-+Scopes+and+Closures)
 
-
 ## Var and Let
 
 Make sure you understand the difference between var and let.
@@ -27,9 +26,9 @@ let y;
 This is intended to be "obvious" code, no tricks.
 
 The key point is that there are independent scopes using
-variables with the same name, hence these variables are idependent.
+variables with the same name, hence these variables are independent.
 
-Use a debugger to see this.
+Use a debugger to verify this.
 
 ```
 let result = doWork(76);
@@ -89,7 +88,6 @@ function doWork(workWith) {
     
 }
 
-
 function doMoreWork(workWith) {;
     let x = workWith * 5
     return x;
@@ -98,4 +96,15 @@ function doMoreWork(workWith) {;
 ```
 
 ## Checklist
+
+* var and hoisting
+* let and const in block scope
+* const applied to primitives, objects and arrays
+* closures - variables used in callbacks
+
+The article includes a section on Immediately Invoked Function Expressions (IIFEs). 
+historically, IIFEs were widely used, but modern JavaScript makes less use of them.
+You should be aware that IIFEs exist so that you can understand legacy code but don't spend too much time on the details.
+
+Exercises 1 and 2 are important; it's worth spending some time here.
 
