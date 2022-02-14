@@ -29,7 +29,8 @@ promiseOne.catch(
 
 Modify the code the create a rejected Promise. What happens? Why? Fix it!
 
-### Learning point: then() returns a promise, all promises need error handling to deal with rejections.
+### Learning point: 
+then() returns a promise, all promises need error handling to deal with rejections.
 
 ## Creating a Promise and Resolving It
 
@@ -53,8 +54,92 @@ function makePromise(id){
 }
 ```
 
-Modify the code to reject the promise.
+Extensions:
+* Modify the makePromise method to reject the promise.
+* What happens is you don't resolve or reject the promise?
 
+### Learning point
+Promises have no builtin concept of "timeout", if you are the creator of a Promise you must ensure that
+it always resolves or rejects, otherwise it's probably a broken promise.
+
+## Promises started independently
+
+The snippet below represents two pieces of asynchronous work that can run in parallel.
+It can be efficient to start them both before considering the result processing.
+
+```
+// start the work
+let promiseA = makePromise(10);
+let promiseB = makePromise(20);
+
+// gather both results
+promiseA.then(
+    ( aValue ) => {
+        promiseB.then(
+            // note aValue accessible in closure
+            (bValue) => processBoth(aValue, bValue)
+         )
+    }
+).catch( 
+    ( caught ) => console.log("promiseTwo, caught: ", caught)
+);
+
+function processBoth(a, b){
+    console.log( "a = ", a, "b = ", b )
+}
+
+function makePromise(waitFor){
+    let thePromise = new Promise(
+          ( resolve, reject ) => 
+              setTimeout(
+                  () => resolve( { value: waitFor * 10 } )
+               ,waitFor)
+          
+    );
+    return thePromise;
+}
+```
+
+Although the above works, it is clumsy and tends towards callback-hell as the number of 
+promises increases.
+
+The Promise library offers mechanisms to wait for some or all of a set of Promises.
+
+This example shows how Promise.all() allows us to wait for the completion of all
+of an array of promises - the results are delivered as an array.
+
+```
+let independentPromises = [ 
+    makePromise(10), 
+    makePromise(20),
+    makePromise(45)
+]
+
+let promiseAll = Promise.all( independentPromises );
+
+promiseAll.then(
+    ( results ) => processMany(results)
+).catch( 
+    ( caught ) => console.log("promiseTwo, caught: ", caught)
+);
+
+function processMany(results){
+    let total = 0
+    total = results.reduce( 
+        ( oldTotal, currentResult) => oldTotal + currentResult.value, total
+    )
+      
+    console.log("Total: " + total);
+}
+
+// makePromise() implemented as before
+```
+
+Experiment:
+
+1. What happens when one of the promises is rejected?
+1. How might Promise.allSettled() help us deal with that case?
+1. What does Promise.race() do?
 
 ## Chaining Promises - then() responsibilities
 
