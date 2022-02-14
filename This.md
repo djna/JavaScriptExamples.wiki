@@ -15,7 +15,7 @@ hello = function(who) {
 // 1). 4 different ways to call in a global context
 hello("dave");
 
-console.log(this);
+globalThis.hello("bill");
 
 hello.call(globalThis, "jan");
 
