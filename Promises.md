@@ -31,3 +31,32 @@ Modify the code the create a rejected Promise. What happens? Why? Fix it!
 
 ### Learning point: then() returns a promise, all promises need error handling to deal with rejections.
 
+## Creating a Promise and Resolving It
+
+```
+let promiseTwo = makePromise(100);
+
+promiseTwo.then(
+    ( result ) => console.log("promiseTwo: ", result)
+).catch( 
+    ( caught ) => console.log("promiseTwo, caught: ", caught)
+);
+
+function makePromise(id){
+    let thePromise = new Promise(
+          ( resolve, reject ) => {
+              // call either resolve or reject            
+              resolve( { value: id} );
+          }
+    );
+    return thePromise;
+}
+```
+
+Modify the code to reject the promise.
+
+
+## Chaining Promises - then() responsibilities
+
+## Waiting for Multiple Promises
+
