@@ -138,10 +138,80 @@ function processMany(results){
 Experiment:
 
 1. What happens when one of the promises is rejected?
-1. How might Promise.allSettled() help us deal with that case?
-1. What does Promise.race() do?
+1. Experiment with Promise.allSettled(); how can code in then() distinguish between resolved and rejected promises?
+1. What does Promise.race() do? How could you use Promise.race to implement a timeout for a promise.
+
+As an extension: how could you you wait for, say, 3 of 5 promises to resolve?
+
+## Chaining Promises - dependent work
+
+It is quite common to need the result from one piece of asynchronous work as input for the next.
+
+Each resolved promise delivers its result to the then() callback. The code snippet shows that
+the then() code can either:
+
+1. Create a new promise, perhaps using the received result
+1. or, simply return a value (this can be a primitive or an object). In this case the Promise library
+create a new promise containing the return value, and so we can create a chain of then() calls.
+
+Make sure you understand this snippet
+
+```
+let firstStep =  makePromise(10);
+
+firstStep.then(
+    ( firstResult ) =>  { return makePromise(firstResult.value); }
+).then(
+    (chainResult) => { 
+        console.log("chain result: ",chainResult);
+        return chainResult;
+    }
+).then(
+    (chainResult) => console.log("chain result 2: ", chainResult)
+).catch( 
+    ( caught ) => console.log("promise chain failed, caught: ", caught)
+);
+
+function makePromise(waitFor){
+    let thePromise = new Promise(
+          ( resolve, reject ) => {
+              if ( waitFor > 500 ){
+                   reject("not valid");
+              }
+
+              setTimeout(
+                  () => resolve( { value: waitFor * 10 } )
+               ,waitFor);
+              }
+          
+    );
+    return thePromise;
+}
+
+```
+
+Extensions:
+
+What happens if any of the promises in the chain are rejected? 
+Experiment with adding a rejection handler callback in the then
+
+```
+.then(
+    (result) => console.log("result: ", result),
+    (reason) => console.log("rejection: ", reason),
+)
+```
 
 ## Chaining Promises - then() responsibilities
 
-## Waiting for Multiple Promises
+Add another then() into the chain
+
+```
+.then(
+    (nextChainResult) => console.log("chain result 3: ", nextChainResult)
+)
+```
+
+why does this not show anything useful? Hint: what does console.log() return?
+
 
