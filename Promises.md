@@ -214,4 +214,124 @@ Add another then() into the chain
 
 why does this not show anything useful? Hint: what does console.log() return?
 
+## this and Model
+
+The previous examples have passed data down the chain of promises and then() functions. 
+Another approach is to maintain a data "Model"; each promise/then updates a shared model.
+We exploit arrow functions so that any then() function is called with **this** referencing
+an object where the mode can be maintained. 
+
+```
+
+let worker = {
+    first: null,
+    second: null,
+
+    doWork: function (startWith) {
+        let firstStep = this.makePromise(startWith);
+
+        firstStep.then(
+            (firstResult) => {
+                this.recordFirstResult(firstResult);
+                // we can still pass data down the chain
+                return this.makePromise(firstResult.value);
+            }
+        ).then(
+            (chainResult) => {
+                this.second = chainResult;
+            }
+        ).then(
+            () => this.showStatus()
+            
+        ).catch(
+            (caught) => console.log("promise chain failed, caught: ", caught)
+        );
+    },
+
+    recordFirstResult: function (result){
+        this.first = result;
+    },
+
+    showStatus: function(){
+        console.log("Status first: ", this.first, ", second: ", this.second);
+    },
+
+    makePromise: function (waitFor) {
+        let thePromise = new Promise(
+            (resolve, reject) => {
+                if (waitFor > 500) {
+                    reject("not valid");
+                }
+
+                setTimeout(
+                    () => resolve({ value: waitFor * 10 })
+                    , waitFor);
+            }
+
+        );
+        return thePromise;
+    }
+}
+
+worker.doWork(7);
+
+```
+
+# Promise/then and Asynch/Await
+
+That core of the previous example is this comparatively simple worker function.
+We claim that the intended sequence of processing is relatively clear.
+
+```
+doWork: function (startWith) {
+        let firstStep = this.makePromise(startWith);
+
+        firstStep.then(
+            (firstResult) => {
+                this.recordFirstResult(firstResult);
+                return this.makePromise(firstResult.value);
+            }
+        ).then(
+            (chainResult) => {
+                this.second = chainResult;
+            }
+        ).then(
+            () => this.showStatus()
+            
+        ).catch(
+            (caught) => console.log("promise chain failed, caught: ", caught)
+        );
+    },
+
+```
+
+However, we can do better! 
+Using an async function and await we can remove the then() callbacks
+and reduce our code to a clear expression of our intent.
+
+
+```
+ doWork: async function (startWith) {
+        
+        let firstResult = await this.makePromise(startWith);
+        this.recordFirstResult(firstResult);
+
+        let secondResult = await this.makePromise(firstResult.value);
+        this.second = secondResult;
+
+        this.showStatus();    
+    },
+
+  // error handling moved to caller
+  worker.doWork(7).catch(
+    (error) => console.log("doWork failed: ", error)
+  );
+
+```
+
+[This article](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await)
+ explains the async/await programming model
+
+
+
 
