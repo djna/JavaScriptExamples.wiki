@@ -6,6 +6,10 @@ Some links to study pages
 * [Objects and "this"](This)
 * [Promises](Promises)
 
+and 
+
+* [A Promises Exercise](PromisesExercise)
+
 Each page has code snippets. Run these by creating a node application.
 
 1. Create a directory
