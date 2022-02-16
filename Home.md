@@ -1,5 +1,5 @@
 
-Some links to study pages
+Links to the topic study pages
 
 * [Types and Type Coercion](Types)
 * [Scopes and Closures](Scopes)
@@ -9,6 +9,8 @@ Some links to study pages
 and 
 
 * [A Promises Exercise](PromisesExercise)
+
+You may also find this article on the [JavaScript Event Loop](https://www.javascripttutorial.net/javascript-event-loop/#:~:text=The%20event%20loop%20is%20a,queue%20and%20the%20call%20stack.&text=The%20JavaScript%20engine%20places%20the%20following%20function%20call%20on%20the,executes%20it%20after%20the%20console.) interesting
 
 Each page has code snippets. Run these by creating a node application.
 
