@@ -164,9 +164,9 @@ let firstStep =  makePromise(10);
 firstStep.then(
     ( firstResult ) =>  { return makePromise(firstResult.value); }
 ).then(
-    (chainResult) => { 
-        console.log("chain result: ",chainResult);
-        return chainResult;
+    (secondResult) => { 
+        console.log("chain result: ",secondResult);
+        return secondResult;
     }
 ).then(
     (chainResult) => console.log("chain result 2: ", chainResult)
