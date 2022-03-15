@@ -62,8 +62,6 @@ helloInYBoundToX("Ermintrude");
 * Using bind() to create a callback function with a specified context
 * Arrow functions, especially their use as callbacks with **this**
 
-The section on ECMAScript 2015 (ES6) Classes is interesting, but less important than **this** and arrow functions.
 
-The Exercise for this module provides nice opportunities for exploring objects and prototypes. 
 
 
