@@ -4,6 +4,7 @@ Links to the topic study pages
 * [Types and Type Coercion](Types)
 * [Scopes and Closures](Scopes)
 * [Objects and "this"](This)
+* [Objects, Prototypes and Classes](Prototypes)
 * [Promises](Promises)
 
 and 
