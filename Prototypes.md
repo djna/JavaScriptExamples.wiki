@@ -1,7 +1,7 @@
 
 # Objects, Prototypes and Classes
 
-The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) also explores Objects, Prototypes and Classes.
+The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) also explores Object-Orientation and Classes.
 
 JavaScript has a powerful mechanism for creating sets of objects that share behaviour. 
 There are several different creation patterns. We will look at using **new** and then compare with Object.create().
@@ -12,7 +12,7 @@ JavaScript can treat any function as a constructor, we simply invoke it with the
 However, this is most useful when the functions conform to certain patterns that exploit what **new** is doing.
 
 Our objectives when calling new are:
-1. Create an specific object with its own data items, these can be initialised with values taken from the arbitrary arguments to the constructor function.
+1. Create an object with its own data items, these can be initialised with values taken from the arbitrary arguments to the constructor function.
 1. Have that object share behaviour (methods) with other objects of the same "class". 
 In more sophisticated cases we may wish to enable inheritance patterns, so that some objects extend or modify selected behaviours, let's start just by conforming to DRY, and enable objects to share some common functions.
 
@@ -101,7 +101,7 @@ on deriving a new object from an existing object.
 Add these lines of code
 
 ```
-    // create object with the same prototype as dave (
+    // create object with the same prototype as dave 
     let youngDave = Object.create(dave);
     youngDave.name = "youngDave";
 
@@ -109,10 +109,34 @@ Add these lines of code
 
 ```
 
+In general, we can use Object.create() with any prototype
+
+```
+    let youngJon = Object.create(Person.prototype);
+    youngJon.myName = "youngJon";
+
+    youngJon.farewell();
+
+```
+
+So the difference from using **new** is that we don't have automatic invocation of a constructor function, 
+we establish an object with a specified prototype, and then need to initialise its attributes. 
+We could reasonably define an initialisation method that would perform this initialisation.
 
 
+```
+    dave.init = function (name, age) {
+        this.initPerson(name);
+        this.age = age;
+    }
 
+    let youngDave = Object.create(dave);
+    youngDave.init("youngDave", 64);
 
+    youngDave.farewell();
+```
+
+The Zoo Exercise for this module provides nice opportunities for exploring object creation and prototypes. 
 
 ## Checklist
 
@@ -123,6 +147,4 @@ Add these lines of code
 
 
 The section on ECMAScript 2015 (ES6) Classes shows a nicer syntax for setting up Objects with Prototypes. 
-Before you use this capability, first ensure that you have understood using **new** with a function and how 
-its prototype affects the created object.
-The Zoo Exercise for this module provides nice opportunities for exploring objects and prototypes. 
+Before you use this capability, first ensure that you have understood the material referenced on this page.
