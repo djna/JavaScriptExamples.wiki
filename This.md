@@ -1,6 +1,7 @@
 # Objects and "this"
 
-The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this)
+
+The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) - Note that this article also introduces prototypes and classes, [study those sections next](Prototypes).
 
 This example code explores how the meaning of **this** within a function depends entirely on how the function is invoked,
 rather than the context in which the function is declared - functions are not "owned" by objects.
@@ -59,7 +60,6 @@ helloInYBoundToX("Ermintrude");
 * **this** depends on calling context
 * Using call() to specify a context
 * Using bind() to create a callback function with a specified context
-* Using **new** to create an object with attributes and prototype functions
 * Arrow functions, especially their use as callbacks with **this**
 
 The section on ECMAScript 2015 (ES6) Classes is interesting, but less important than **this** and arrow functions.
