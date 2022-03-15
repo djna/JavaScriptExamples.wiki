@@ -1,7 +1,8 @@
 # Objects and "this"
 
+The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) 
 
-The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) - Note that this article also introduces prototypes and classes, [study those sections next](Prototypes).
+Note that this article also introduces prototypes and classes, [study those sections next](Prototypes).
 
 This example code explores how the meaning of **this** within a function depends entirely on how the function is invoked,
 rather than the context in which the function is declared - functions are not "owned" by objects.
