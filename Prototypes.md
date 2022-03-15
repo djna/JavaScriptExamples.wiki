@@ -88,8 +88,28 @@ Add these lines of code to the end of your program.
 
 ```
 
-Observe that we added capabilities to existing objects by modifying their shared prototype, 
-use the debugger to examine the objects' prototype.
+Observe that the **dave* and **jon** objects now have different behaviour. 
+Which behaviour would you expect if we created another new Person() object?
+
+# Object.create()
+
+Suppose that we want to create another object sharing the newly modified **dave**, effectively "inherit" 
+from Dave rather than from Person().
+JavaScript provides an Object.create() method. There are several ways to use this method, we will focus
+on deriving a new object from an existing object.
+
+Add these lines of code
+
+```
+    // create object with the same prototype as dave (
+    let youngDave = Object.create(dave);
+    youngDave.name = "youngDave";
+
+    youngDave.farewell();
+
+```
+
+
 
 
 
@@ -99,7 +119,7 @@ use the debugger to examine the objects' prototype.
 * Using new to invoke function acting as constructor
 * Setting attributes of constructed object
 * Using function's Prototype to specify "methods" for constructed objects, which can be done **after** objects are created!
-* ECMAScript class syntax
+* Using Object.create() with a separate init() function.
 
 
 The section on ECMAScript 2015 (ES6) Classes shows a nicer syntax for setting up Objects with Prototypes. 
