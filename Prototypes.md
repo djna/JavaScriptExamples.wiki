@@ -3,37 +3,96 @@
 
 The reference article on [Object prototypes and this](https://corndel.atlassian.net/wiki/spaces/AC/pages/64520243/5+-+Object+Prototypes+and+this) also explores Objects, Prototypes and Classes.
 
+JavaScript has a powerful mechanism for creating sets of objects that share behaviour. 
+There are several different creation patterns. We will look at using **new** and then compare with Object.create().
+
+# Constructor functions and "new"
+
 JavaScript can treat any function as a constructor, we simply invoke it with the **new** keyword. 
 However, this is most useful when the functions conform to certain patterns that exploit what **new** is doing.
 
 Our objectives when calling new are:
-1. Create an specific object with its own data items
+1. Create an specific object with its own data items, these can be initialised with values taken from the arbitrary arguments to the constructor function.
 1. Have that object share behaviour (methods) with other objects of the same "class". 
-In more sophisticated cases we may wish to enable inheritance patterns, so that some objects extend or modify selected behaviours, let's start just by conforming to DRY, and enable objects to simply share some common functions.
+In more sophisticated cases we may wish to enable inheritance patterns, so that some objects extend or modify selected behaviours, let's start just by conforming to DRY, and enable objects to share some common functions.
+
+Run the following code by creating a JavaScript file in VS Code and run in node.
 
 ```
     let Person = function (name) {
          this.name = name;
     }
 
+    Person.prototype.getName = function () {
+        return this.name;
+    }
     Person.prototype.greet = function () {
-        console.log(`hello, my name is ${this.name}!`);
+       console.log(`hello, my name is ${this.getName()}!`);
     }
   
     let dave = new Person("dave");
-    dave.greet();
+    dave.greet(); 
 
     let jon = new Person("jon");
-    jon.greet();
+    jon.greet();  // set breakpoint and observe [[Prototype]] 
+```
 
+
+
+Observe:
+
+* The constructor function takes a single parameter and we use that to initialise the object. 
+When we invoke **new** an object is created and is used as the context for the constructor function
+hence **this** refers to the object we are in the act of creating.
+
+* We add the getName() and greet() methods to the Person function's prototype, this prototype being
+used for all the created object's prototypes. Use the debugger to examine the prototypes.
+
+The key idea here is that the same function definitions is reused across all constructed 
+Person objects - we don't copy the function definitions, we refer to them.
+
+# Dynamic Extension Exploiting Shared Protoypes
+
+Extend the above example with this code.
+
+```
     Person.prototype.farewell = function () {
-        console.log(`Goodbye from ${this.name}!`);
+        console.log(`Goodbye from ${this.getName()}!`);
     }
 
-    dave.farewell();
-
-    
+    dave.farewell(); // set breakpoint and observe [[Prototype]]
+    jon.farewell();
+ 
 ```
+
+We have added capabilities to objects that have already been created. 
+
+# Over-riding The Shared Prototype
+
+A common requirement is to create specialised Objects using enhanced versions of selected Object methods.
+A business example: Gold Customers have a more sophisticated bonus calculation.
+
+The JavaScript prototype mechanism allows us to over-ride the hierarchy of prototypes.
+
+Add these lines of code to the end of your program.
+
+```
+    dave.getName = function () {
+        return this.name.toUpperCase();
+    }
+
+    dave.farewell();  // compare with ...
+
+    jon.farewell();   // this
+
+
+```
+
+Observe that we added capabilities to existing objects by modifying their shared prototype, 
+use the debugger to examine the objects' prototype.
+
+
+
 
 ## Checklist
 
