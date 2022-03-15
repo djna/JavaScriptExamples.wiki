@@ -3,8 +3,8 @@ Links to the topic study pages
 
 * [Types and Type Coercion](Types)
 * [Scopes and Closures](Scopes)
-* [Objects and "this"](This)
-* [Objects, Prototypes and Classes](Prototypes)
+* [Objects and "this"](This) 
+* Objects, Prototypes and Classes](Prototypes) Note: the main sequence of topics works towards using Promises, this discussion of Object Oriented programming in JavaScript is important, but not directly relevant to Promises and Asynchronous Programming.
 * [Promises](Promises)
 
 and 
