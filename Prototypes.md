@@ -88,7 +88,7 @@ Add these lines of code to the end of your program.
 
 ```
 
-Observe that the **dave* and **jon** objects now have different behaviour. 
+Observe that the **dave** and **jon** objects now have different behaviour. 
 Which behaviour would you expect if we created another new Person() object?
 
 # Object.create()
