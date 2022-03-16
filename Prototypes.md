@@ -147,4 +147,4 @@ The Zoo Exercise for this module provides nice opportunities for exploring objec
 
 
 The section on ECMAScript 2015 (ES6) Classes shows a nicer syntax for setting up Objects with Prototypes. 
-Before you use this capability, first ensure that you have understood the material referenced on this page.
+Before you use this capability, first ensure that you have understood the **new** and **Object.create()** material.
