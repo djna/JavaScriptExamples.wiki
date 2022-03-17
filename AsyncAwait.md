@@ -82,6 +82,7 @@ async function doWork() {
     let b = await baker(a.value);
     console.log("result ", b) ;
 }
+```
 
 So, the basic rule is: if you want to use await, then you must be in a function annotated with **async**.
 We have a second issue with the above code - we have yet to add the **catch()** function, but first
@@ -99,6 +100,7 @@ async function doWork() {
 let a = await able(10);
 let b = await baker(a.value);
 console.log("result ", b) ;
+
 ```
 
 Note that this code runs - await can be used at the top level of a program, effectively there is an implicit async
