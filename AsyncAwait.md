@@ -12,9 +12,13 @@ Promise-based functions and a **then()** chain that uses them. We'll then conver
 aync/await.
 
 ```
-able(1).then( (a) => baker (a) )
-       .then( (b) => console.log("result " + b) )
+function doWork() {
+    able(10).then( (a) => baker (a.value) )
+       .then( (b) => console.log("result ", b) )
        .catch( (e) => console.log("Error", e));
+}
+
+doWork();
 
 function able( aIn ){
     if ( aIn <= 0 ){
@@ -31,18 +35,19 @@ function baker( bIn ){
             setTimeout(
                 () => {
                     if ( bIn > 100){
-                        resolve( { name:"baker", value: bin % 7 } );
+                        resolve( { name:"baker", value: bIn % 7 } );
                     } else {
                         reject("baker needs values bigger than 100");
                     }
                 }
              , 1000      
-  );
+       )
+    );
 
   return thePromise;
 }
-
-
 ```
+
+Run the code and check that you understand it. Adjust it so that baker() succeeds.
 
 
