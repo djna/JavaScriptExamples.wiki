@@ -195,4 +195,19 @@ but often this may simple be because an **await**ed function calls, such as bake
 
 We do still have one other issue: what level of Error Handling should happen inside the Worker?
 
+# Error Handling Within an async Function
 
+In this article we are using the term **worker function** to mean a function implementing some logic by "orchestrating"
+a sequence of calls to possibly asynchronous function. We orchestrate by patterns such as
+
+* using the results of one call as input to another  
+* using the results of one call to decide which calls to make next
+* waiting for the results of several parallel calls and then combining those results
+
+A worker function has these key responsibilities:
+
+1. Ensure that responses are complete and consistent - 
+it may be reasonable to partially fulfil an order so long as the caller can determine what is fulfilled and what is not.
+1. If data is updated the resulting state must be consistent. For example we should not take the payment for an order and 
+fail to ship the order.
+1. The Worker must conform to any serviceability requirements, for example logging errors when intermediary steps fail.
