@@ -105,8 +105,85 @@ console.log("result ", b) ;
 
 Note that this code runs - await can be used at the top level of a program, effectively there is an implicit async
 at this level. This is to support some interesting scenarios when importing modules that export Promises.
-
 If you're curious there are more details [here](https://github.com/tc39/proposal-top-level-await)
+
+# Async Function - More Detail
+
+Before we get back to Error Handling and catch() let's look at async functions in more detail.
+Revert your code to its original form, using the doWork() function and 
+adjust it so that doWork() returns the value from baker().
+
+```
+async function doWork() {
+    let a = await able(10);
+    let b = await baker(a.value);
+    console.log("result ", b) ;
+    return b;
+}
+
+let workResult = doWork();
+
+console.log("Work result ", workResult) ;
+```
+
+Before you run this code, what do you expect to see? 
+Now run it. Did you see what you expected? If not explain it.
+Our intent is to print out the final "Work result", which
+currently does not happen. Fix it.
+
+# Summary
+
+Our conclusion is that **async** Functions Return Promises and these in turn can be **await**ed.
+Now back to error handling.
+
+# Error Handling
+
+Adjust the code to make baker() fail.
+
+```
+async function doWork() {
+    let a = await able(1);
+    let b = await baker(a.value);
+    console.log("result ", b) ;
+    return b;
+}
+
+let workResult = doWork();
+```
+
+What happens. Think about how you would fix this.
+
+We would adopt some combination of two approaches:
+
+1. Require that the caller of doWork() handle errors
+1. Handle problems inside doWork() - ensure that our caller gets a useful result.
+
+# The Caller Handles Errors
+
+As doWork() is returning a promise we can add a catch()
+
+```
+let workResult = await doWork().catch( e => console.log("catch after call", e));
+
+console.log("Work result ", workResult) ;
+
+``` 
+
+If you run this you see the error gracefully reported but we still have a problem 
+because workResult does not receive a useful value.
+
+A better idiom seems to be two wrap the top level call in a try/catch
+
+```
+try {
+   let workResult = await doWork();
+   console.log("Work result ", workResult) ;
+} catch(e) {
+     console.log("catch after call", e); 
+};
+```
+
+In a UI we could display a helpful error message to the user in the catch block.
 
 
 
