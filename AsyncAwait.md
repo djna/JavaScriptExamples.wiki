@@ -49,5 +49,7 @@ function baker( bIn ){
 ```
 
 Run the code and check that you understand it. Adjust it so that baker() succeeds.
+Note that the able() and baker() functions do not themselves use async/await; we
+could think of them as legacy code that we shall not modify.
 
 
