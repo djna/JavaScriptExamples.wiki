@@ -185,6 +185,14 @@ try {
 
 In a UI we could display a helpful error message to the user in the catch block.
 
+This gives us an idiom that is plausible at the top level: 
 
+1. The Worker function returns a promise that when resolved gives a result (maybe a primitive value, maybe an object)
+and this result may contain additional status information that the Caller will need to interpret.
+1. If the Worker's promise rejects we handle those errors in a Catch. The caught error should contain enough information
+to allow suitable feedback to a user or logging for servicability. The Worker can throw Exceptions for any reason
+but often this may simple be because an **await**ed function calls, such as baker(), fails. 
+
+We do still have one other issue: what level of Error Handling should happen inside the Worker?
 
 
