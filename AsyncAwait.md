@@ -269,20 +269,30 @@ I've not found a better way to do that in a module than use the convenience vari
 Our code can now look like this:
 
 ```
-    async function doWork() {
-        let err, a, b;
+async function doWork() {
+    let err, a, b;
 
-        [err, a] = await myto (able(1) );
+    [err, a] = await myto (able(1) );
 
-        [err, b] = await myto(baker(a.value).catch( e => console.log("catch after call", e)));
+    [err, b] = await myto(baker(a.value));
 
-        if ( b === undefined ){
-           console.log("recovery processing here")
-        }
+    if (err){
+        console.log("FFDC baker error: ", err)
+        // could attempt some alternative processing here
+        // or simple propogate the error
+        throw err;
+    } 
+  
+    console.log("recovery processing here")
+    
+    return b;
+}
 
-        return b;
-        // or, using the await-to idiom
-        // return [ err, b ];
-    }
+try {
+   let workResult = await doWork();
+   console.log("Work result ", workResult) ;
+} catch(e) {
+     console.log("catch after call", e); 
+};
 ```
 
