@@ -190,7 +190,7 @@ This gives us an idiom that is plausible at the top level:
 1. The Worker function returns a promise that when resolved gives a result (maybe a primitive value, maybe an object)
 and this result may contain additional status information that the Caller will need to interpret.
 1. If the Worker's promise rejects we handle those errors in a Catch. The caught error should contain enough information
-to allow suitable feedback to a user or logging for servicability. The Worker can throw Exceptions for any reason
+to allow suitable feedback to a user or logging for serviceability. The Worker can throw Exceptions for any reason
 but often this may simple be because an **await**ed function calls, such as baker(), fails. 
 
 We do still have one other issue: what level of Error Handling should happen inside the Worker?
@@ -211,3 +211,78 @@ it may be reasonable to partially fulfil an order so long as the caller can dete
 1. If data is updated the resulting state must be consistent. For example we should not take the payment for an order and 
 fail to ship the order.
 1. The Worker must conform to any serviceability requirements, for example logging errors when intermediary steps fail.
+
+Fulfilling those responsibilities requires that we can detect and process errors at any **await**ed step. 
+
+In pseudo-code:
+
+    result = await stepOne();
+    if ( result is bad ) 
+        log information
+        any "repair" processing
+        add information to worker response so that caller can understand what happened
+     else
+        use the good result
+
+     return response including status information and details of any error
+
+One approach to handling errors within the worker is to add a catch to the **await**ed call
+
+```
+    let b = await baker(a.value).catch( e => console.log("catch after call", e));
+
+    if ( b === undefined ) {
+         // recovery processing
+    } 
+
+    return b;
+
+```
+
+This approach gives us the serviceability logging and the possibility to take 
+different processing paths for success and failure of baker(); We could achieve
+the same effect with a try/catch block; make a judgement call as to which approach
+is more readable and whether the overhead of try/catch is significant.
+
+We have one further requirement; to return error information to the caller. 
+This leads to an interesting idiom, where our async functions return an array
+containing any error and the expected response object. 
+The node module **await-to.js** supports this idiom.
+
+Install the module:
+
+```
+   npm i await-to-js --save
+```
+
+The import the module.
+
+```
+import to from 'await-to-js';
+// convenience 
+let myto = to.default;
+```
+
+We need to use the to.default() function. 
+I've not found a better way to do that in a module than use the convenience variable **myto**
+
+Our code can now look like this:
+
+```
+    async function doWork() {
+        let err, a, b;
+
+        [err, a] = await myto (able(1) );
+
+        [err, b] = await myto(baker(a.value).catch( e => console.log("catch after call", e)));
+
+        if ( b === undefined ){
+           console.log("recovery processing here")
+        }
+
+        return b;
+        // or, using the await-to idiom
+        // return [ err, b ];
+    }
+```
+
