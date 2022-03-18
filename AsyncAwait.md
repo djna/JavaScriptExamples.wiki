@@ -249,6 +249,8 @@ This leads to an interesting idiom, where our async functions return an array
 containing any error and the expected response object. 
 The node module **await-to.js** supports this idiom.
 
+## Using await-to Within the Worker
+
 Install the module:
 
 ```
@@ -274,10 +276,12 @@ async function doWork() {
 
     [err, a] = await myto (able(1) );
 
-    [err, b] = await myto(baker(a.value));
+    if ( a ) {
+        [err, b] = await myto(baker(a.value));
+    }
 
     if (err){
-        console.log("FFDC baker error: ", err)
+        console.log("FFDC error: ", err)
         // could attempt some alternative processing here
         // or simple propogate the error
         throw err;
@@ -296,3 +300,63 @@ try {
 };
 ```
 
+Note that all methods using await-to return an array, the first element being the error.
+It may seem odd to put the error first, but this allows us to return an indefinite number 
+of success elements following the error. 
+a typical idiom is:
+
+```
+    let [err, result ] = await myto( someFunction() );
+    if ( err ) {
+        // error processing
+    } else {
+        // add process result
+    }
+
+```
+
+There is a school of thought that says that try/catch should not be used for communicating
+expected errors and therefore we should instead also use the await-to idiom when invoking the Worker.
+
+## Using await-to In The Caller
+
+
+```
+    async function doWork() {
+        let err, a, b;
+
+        [err, a] = await myto (able(1) );
+
+        if ( a ) {
+           [err, b] = await myto(baker(a.value));
+        }
+
+        if (err){
+            console.log("FFDC error: ", err)
+            // could attempt some alternative processing here
+            // or simply propagate the error
+            return [err];
+         } 
+  
+        console.log("recovery processing here")
+    
+        return [err, b];
+    }
+
+    try {
+        let [err, workResult] = await doWork();
+        if ( err ) {
+           console.log("Worker failed ", err) ;
+        } else {
+           console.log("Work result ", workResult) ;
+       }
+    } catch(e) {
+       console.log("catch after call", e); 
+    };
+```
+
+Notes:
+
+* The error case returns **[ err ]**; the caller is expecting an array and so we must provide one.
+* The caller should check the err case before using the result. This does make the code more verbose
+and is somewhat more error-prone; the caller may forget that check.
