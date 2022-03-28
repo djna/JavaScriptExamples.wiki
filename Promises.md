@@ -2,6 +2,8 @@
 
 Reference material here: [Asynchronous Work](https://corndel.atlassian.net/wiki/spaces/AC/pages/69795916/7+-+Asynchronous+JavaScript)
 
+[Presentation here](https://github.com/djna/JavaPresentations/blob/main/Ongoing/JavaScript/OngoingJS-7-FurtherJavaScript-Promises.pptx).
+
 If the concepts explored below are already familiar you can practice using the techniques in this [Select a Quote Exercise](PromisesExercise)
 
 These snippets cover the responsibilities of the code creating Promises and the code responding to the outcome of the Promise. We build towards a scenario where responses from some Promises fire additional work and an overall result is assembled.
