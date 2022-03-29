@@ -60,7 +60,7 @@ function makePromise(id){
 
 Extensions:
 * Modify the makePromise method to reject the promise.
-* What happens is you don't resolve or reject the promise?
+* What happens if you don't resolve or reject the promise?
 
 ### Learning point
 Promises have no builtin concept of "timeout", if you are the creator of a Promise you must ensure that
