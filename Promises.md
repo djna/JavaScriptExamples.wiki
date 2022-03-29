@@ -333,7 +333,9 @@ and reduce our code to a clear expression of our intent.
 
 ```
 
-[This article](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await)
+The next article in this series digs into Async/Await. 
+
+[This MDN article](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await)
  explains the async/await programming model
 
 
