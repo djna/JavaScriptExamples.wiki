@@ -10,3 +10,6 @@ You can obtain VSCode from the [download site](https://code.visualstudio.com/)
 We can now check that we can develop JavaScript applications using Node.js. 
 Follow this tutorial to gain familiarity with VSCode and run a Node.js application.  
 [VSCode Node tutorial](https://code.visualstudio.com/docs/nodejs/nodejs-tutorial)
+
+Then is File->Open->Folder to open the folder you cloned from your Git repository.
+You are now ready to work through the tutorial exercises.
