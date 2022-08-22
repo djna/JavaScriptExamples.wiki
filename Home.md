@@ -1,4 +1,16 @@
 
+## Bootcamp Environment Verification
+
+Over the course of the Bootcamp we will be using a range of
+infrastructure products and associated tools.
+Ensure that you have each of the following installed and working, 
+we need them for the first few exercises.
+
+* [Git](ValidateGit)
+* [node](NodeNpm)
+* [VS Code](VisualStudioCode)
+* [SourceTree](SourceTree)
+
 Links to the topic study pages
 
 ## JavaScript
