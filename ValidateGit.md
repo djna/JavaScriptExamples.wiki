@@ -25,8 +25,9 @@ Follow the "Connect with SSH" instructions on the [GitHub Authentication](https:
 
 Start by creating your own git repository in GitHub. 
 
-When creating the repository, select the option to create a .gitignore file, as we are working in JavaScript and node
-select the **Node** .gitignore option.
+When creating the repository, select the option to create a .gitignore file, as we are working in JavaScript and node,
+select the **Node** .gitignore option - we need this because otherwise we would needlessly add a large number of node library 
+files to git. As a general principle, favour early creation of the basic .gitignore files for projects.
 
 <img width="488" alt="image" src="https://user-images.githubusercontent.com/4056027/185902293-b7de9a1c-9fd8-4700-8488-623020560325.png">
 
