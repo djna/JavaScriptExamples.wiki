@@ -21,6 +21,35 @@ A free account is sufficient.
 
 Follow the "Connect with SSH" instructions on the [GitHub Authentication](https://docs.github.com/en/authentication) page.
 
-# 
-
 # Validate Git
+
+Start by creating your own git repository in GitHub. 
+
+When creating the repository, select the option to create a .gitignore file, as we are working in JavaScript and node
+select the **Node** .gitignore option.
+
+<img width="488" alt="image" src="https://user-images.githubusercontent.com/4056027/185902293-b7de9a1c-9fd8-4700-8488-623020560325.png">
+
+Once you have created your repository, clone it using SSH, and then open the cloned directory in VS Code. 
+We suggest you then use git command line tools to verify that you understand the common git workflows.
+Work through the checklist below, not that some workflows only make sense when working with another developer
+so coopt another student!
+VS Code offers a gitbash shell terminal, which is a convenient command line for git work.
+
+## Checklist
+
+Here is a checklist of common workflows:
+
+* Create and checkout a branch.
+* Use git status to verify that you are in the expected branch, and also
+examine the status after each step below
+* Create a JavaScript file and commit it to your local repository.
+* Push to the remote repository - verify that you can see it when browsing GitHub
+* Experiment with branching and merging - have a colleague make a branch from your branch
+and edit the file, while you also edit the same file. Merge the branches, what happens? 
+How can you resolve the situation.
+
+# Sourcetree
+
+Install Sourcetree and open your working directory. Observe the visual representation of
+of your project history. Ensure that you can branch, commit and merge using Sourcetree.
