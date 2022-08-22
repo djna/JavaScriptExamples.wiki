@@ -11,7 +11,8 @@ we need them for the first few exercises.
 * [VS Code](VisualStudioCode)
 * [SourceTree](SourceTree)
 
-Links to the topic study pages
+The following items have some language-specific topics
+that are may be useful before starting the Bootcamp proper.
 
 ## JavaScript
 
