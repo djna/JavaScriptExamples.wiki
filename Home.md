@@ -12,7 +12,7 @@ we need them for the first few exercises.
 * [SourceTree](SourceTree)
 
 The following items have some language-specific topics
-that are may be useful before starting the Bootcamp proper.
+that may be useful before starting the Bootcamp proper.
 
 ## JavaScript
 
